@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f2f4f7;
+    color: #1f2933;
+}
+
+.barra {
+    background: #003350;
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #39a900;
+}
+.barra h1 { margin: 0; font-size: 1.2rem; }
+.barra a { color: #fff; margin-left: 16px; text-decoration: none; }
+.barra a:hover { text-decoration: underline; }
+
+.contenedor { max-width: 900px; margin: 28px auto; padding: 0 16px; }
+
+.tarjeta {
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+}
+
+h2 { margin-top: 0; }
+
+.aviso { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
+.aviso.ok { background: #e3f6d8; border: 1px solid #39a900; }
+.aviso.error { background: #fde8e8; border: 1px solid #d64545; }
+
+label { display: block; margin: 14px 0 4px; font-weight: 600; }
+input[type=text], input[type=password], input[type=number] {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #b8c0cc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+input[readonly] { background: #eceff3; }
+
+.boton {
+    display: inline-block;
+    background: #39a900;
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: .95rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+.boton:hover { background: #2f8a00; }
+.boton.gris { background: #6b7785; }
+.boton.rojo { background: #c53030; }
+.boton.chico { padding: 5px 10px; font-size: .85rem; }
+
+.acciones { margin-top: 20px; display: flex; gap: 10px; }
+
+.buscador { display: flex; gap: 8px; margin: 16px 0; }
+.buscador input { flex: 1; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { padding: 10px; text-align: left; border-bottom: 1px solid #e1e5ea; }
+th { background: #003350; color: #fff; }
+td.num, th.num { text-align: right; }
+td.celda-acciones { white-space: nowrap; }
+td.celda-acciones form { display: inline; }
+
+.resumen { margin-top: 14px; font-weight: 600; text-align: right; }
+.pie { text-align: center; color: #6b7785; font-size: .85rem; padding: 24px 0; }
+
+.login { max-width: 380px; margin: 70px auto; }
