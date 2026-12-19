@@ -182,9 +182,9 @@ public class ProductoServlet extends HttpServlet {
         Producto producto = new Producto(codigo, nombre, precio, cantidad);
         if (modo.equals("crear")) {
             dao.agregar(producto);
-            irAlListadoComMensaje(request, response, "mensaje", "Producto registrado correctamente.");
+            irAlListadoConMensaje(request, response, "mensaje", "Producto registrado correctamente.");
         } else if (dao.actualizar(producto)) {
-            irAlListadoComMensaje(request, response, "mensaje", "Producto actualizado correctamente.");
+            irAlListadoConMensaje(request, response, "mensaje", "Producto actualizado correctamente.");
         } else {
             irAlListadoConMensaje(request, response, "error", "No se encontró el producto a actualizar.");
         }

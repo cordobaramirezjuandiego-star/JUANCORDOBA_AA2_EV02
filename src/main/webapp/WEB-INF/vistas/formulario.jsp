@@ -24,7 +24,7 @@
         <h2><%= titulo %></h2>
 
         <% if (error != null) { %>
-            <div class="aviso error"><%= Texto.escaper(error) %></div>
+            <div class="aviso error"><%= Texto.escapar(error) %></div>
         <% } %>
 
         <!-- Formulario HTML: envía los datos por POST al servlet /productos -->

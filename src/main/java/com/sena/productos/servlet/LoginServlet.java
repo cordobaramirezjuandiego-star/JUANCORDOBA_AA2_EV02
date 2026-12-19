@@ -54,8 +54,8 @@ public class LoginServlet extends HttpServlet {
         if (USUARIO_VALIDO.equals(usuario.trim()) && CLAVE_VALIDA.equals(clave)) {
             HttpSession sesion = request.getSession(true);
             request.changeSessionId();              // evita reutilizar una sesión anterior
-            session.setAttribute("usuario", usuario.trim());
-            session.setMaxInactiveInterval(15 * 60); // 15 minutos sin actividad
+            sesion.setAttribute("usuario", usuario.trim());
+            sesion.setMaxInactiveInterval(15 * 60); // 15 minutos sin actividad
             response.sendRedirect(request.getContextPath() + "/productos");
         } else {
             request.setAttribute("error", "Usuario o clave incorrectos.");
