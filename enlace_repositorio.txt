@@ -1,1 +1,4 @@
+Repositorio GitHub de referencia:
 https://github.com/cordobaramirezjuandiego-star/JUANCORDOBA_AA2_EV02
+
+Nota: publicar el contenido de esta evidencia en una carpeta AA3_EV01 o rama independiente para conservar las evidencias anteriores.

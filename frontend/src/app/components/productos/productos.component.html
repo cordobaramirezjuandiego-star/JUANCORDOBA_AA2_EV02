@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="row">
+    <div class="col s12">
+      <h4>Gestión de Productos</h4>
+      <p>Administración del inventario de productos.</p>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h5>{{ productoEnEdicion ? 'Actualizar producto' : 'Registrar producto' }}</h5>
+    <form [formGroup]="formulario" (ngSubmit)="guardarProducto()">
+      <div class="row">
+        <div class="input-field col s12 m4">
+          <input id="codigo" type="text" formControlName="codigo">
+          <label for="codigo" class="active">Código *</label>
+        </div>
+        <div class="input-field col s12 m4">
+          <input id="nombre" type="text" formControlName="nombre">
+          <label for="nombre" class="active">Nombre *</label>
+        </div>
+        <div class="input-field col s12 m4">
+          <input id="categoria" type="text" formControlName="categoria">
+          <label for="categoria" class="active">Categoría *</label>
+        </div>
+        <div class="input-field col s12">
+          <textarea id="descripcion" class="materialize-textarea" formControlName="descripcion"></textarea>
+          <label for="descripcion" class="active">Descripción</label>
+        </div>
+        <div class="input-field col s12 m6">
+          <input id="precio" type="number" min="0" step="0.01" formControlName="precio">
+          <label for="precio" class="active">Precio *</label>
+        </div>
+        <div class="input-field col s12 m6">
+          <input id="cantidad" type="number" min="0" step="1" formControlName="cantidad">
+          <label for="cantidad" class="active">Cantidad *</label>
+        </div>
+      </div>
+      <button class="btn waves-effect waves-light" type="submit">
+        {{ productoEnEdicion ? 'Actualizar' : 'Guardar' }}
+      </button>
+      <button class="btn-flat" type="button" (click)="limpiarFormulario()">Limpiar</button>
+    </form>
+    <p class="status-message green-text" *ngIf="mensaje">{{ mensaje }}</p>
+    <p class="status-message red-text" *ngIf="error">{{ error }}</p>
+  </section>
+
+  <section class="panel">
+    <h5>Inventario registrado</h5>
+    <p *ngIf="cargando">Cargando productos...</p>
+    <div class="table-wrap" *ngIf="!cargando">
+      <table class="highlight responsive-table">
+        <thead>
+          <tr>
+            <th>Código</th><th>Nombre</th><th>Categoría</th>
+            <th>Precio</th><th>Cantidad</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let producto of productos">
+            <td>{{ producto.codigo }}</td>
+            <td>{{ producto.nombre }}</td>
+            <td>{{ producto.categoria }}</td>
+            <td>{{ producto.precio | currency:'COP':'symbol-narrow':'1.0-0' }}</td>
+            <td>{{ producto.cantidad }}</td>
+            <td>
+              <button class="btn-small blue" type="button" (click)="editarProducto(producto)">Editar</button>
+              <button class="btn-small red" type="button" (click)="eliminarProducto(producto)">Eliminar</button>
+            </td>
+          </tr>
+          <tr *ngIf="productos.length === 0">
+            <td colspan="6">No hay productos registrados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

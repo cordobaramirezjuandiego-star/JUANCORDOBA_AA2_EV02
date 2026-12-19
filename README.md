@@ -1,61 +1,85 @@
-# Gestión de Productos Web
+# Gestión de Productos Web — AA3_EV01
 
-Módulo de inventario hecho con **Servlets y JSP** para el Tecnólogo en Análisis y Desarrollo de Software (SENA).
-Permite iniciar sesión y administrar productos: listar, buscar, registrar, editar y eliminar.
+Módulo web de inventario para registrar, consultar, actualizar y eliminar productos.
+Se construye con la arquitectura trabajada en el componente formativo: **Node.js + Express + MongoDB/Mongoose** en el back-end y **Angular + Materialize** en el front-end.
 
-## Qué se pidió y dónde está
-
-| Requisito | Dónde se cumple |
-|---|---|
-| Formularios HTML con servlets | `login.jsp` y `formulario.jsp` envían datos a `LoginServlet` y `ProductoServlet`; `listado.jsp` trae el buscador y el botón eliminar |
-| Métodos **GET** | Listado, búsqueda (`?q=`), abrir formulario nuevo/editar (`?accion=`), cerrar sesión |
-| Métodos **POST** | Iniciar sesión, guardar (crear/actualizar) y eliminar producto |
-| Elementos de JSP | Directivas `@page` e `@include`, declaraciones `<%! %>`, scriptlets `<% %>`, expresiones `<%= %>` y acciones `jsp:include` con `jsp:param` |
-| Sesiones | `HttpSession` guarda el usuario; sin sesión no se puede entrar a `/productos` |
-| Versionamiento | Proyecto con Git (ver historial con `git log --oneline`) |
+## Requisitos
+- Node.js 18 o superior y npm.
+- MongoDB local o MongoDB Atlas.
+- Angular CLI compatible con Angular 17 (`npm install -g @angular/cli`).
 
 ## Estructura
+- `backend/`: API REST, modelos, controladores y rutas.
+- `frontend/`: aplicación Angular, modelo, servicio y componente.
+- `docs/`: artefactos de análisis y diseño usados para orientar la codificación.
+- `.gitignore`: excluye dependencias, secretos y compilados.
 
+## Instalación y ejecución
+
+### 1. Base de datos
+Inicie MongoDB localmente o cree una base en MongoDB Atlas. La aplicación crea la colección `productos` al guardar el primer registro.
+
+### 2. Back-end
+```bash
+cd backend
+cp .env.example .env
+npm install
+npm run dev
 ```
-src/main/java/com/sena/productos/
-    modelo/Producto.java          clase Producto (código, nombre, precio, cantidad)
-    dao/ProductoDAO.java          guarda y consulta los productos (en memoria)
-    servlet/LoginServlet.java     /login   (GET y POST)
-    servlet/LogoutServlet.java    /logout  (GET)
-    servlet/ProductoServlet.java  /productos (GET y POST)
-    util/Texto.java               escapa texto para mostrarlo seguro en HTML
-src/main/webapp/
-    index.html                    redirige al login
-    css/estilo.css
-    WEB-INF/web.xml
-    WEB-INF/vistas/               login.jsp, listado.jsp, formulario.jsp, encabezado.jsp, pie.jsp
+Configure `MONGODB_URI` en `backend/.env`. Por defecto se usa `mongodb://127.0.0.1:27017/gestion_productos`.
+La API queda disponible en `http://localhost:3000/api/productos`.
+
+### 3. Front-end
+En otra terminal:
+```bash
+cd frontend
+npm install
+npm start
+```
+Abra `http://localhost:4200`.
+
+## Operaciones de la API
+| Método | Ruta | Acción |
+|---|---|---|
+| GET | `/api/productos` | Listar productos |
+| GET | `/api/productos/:id` | Consultar un producto |
+| POST | `/api/productos` | Crear producto |
+| PUT | `/api/productos/:id` | Actualizar producto |
+| DELETE | `/api/productos/:id` | Eliminar producto |
+| GET | `/api/health` | Estado del servicio |
+
+Ejemplo de JSON:
+```json
+{
+  "codigo": "PRD-001",
+  "nombre": "Teclado inalámbrico",
+  "descripcion": "Teclado USB",
+  "precio": 85000,
+  "cantidad": 12,
+  "categoria": "Accesorios"
+}
 ```
 
-## Cómo ejecutarlo
+## Pruebas manuales
+1. Consultar `GET /api/health`.
+2. Crear un producto mediante el formulario o `POST /api/productos`.
+3. Verificarlo con `GET /api/productos`.
+4. Editar el registro y confirmar con `GET /api/productos/:id`.
+5. Eliminarlo y comprobar que ya no aparece.
 
-**Requisitos:** JDK 8 o superior y Apache Tomcat 9 (usa `javax.servlet`, igual que en el componente formativo).
-
-**Opción A - NetBeans o Eclipse**
-1. Abrir el proyecto como proyecto Maven (File > Open Project / Import > Existing Maven Projects).
-2. Clic derecho sobre el proyecto > Run (o Run on Server) y elegir Tomcat 9.
-3. Abrir `http://localhost:8080/gestion-productos/`
-
-**Opción B - Maven**
+## Versionamiento
+El proyecto está preparado para Git:
+```bash
+git init
+git add .
+git commit -m "Construir módulo web de gestión de productos AA3_EV01"
+git branch -M main
+git remote add origin https://github.com/cordobaramirezjuandiego-star/JUANCORDOBA_AA2_EV02.git
+git push -u origin main
 ```
-mvn clean package          # genera target/gestion-productos.war
-```
-Copiar el `.war` a la carpeta `webapps` de Tomcat 9 y abrir `http://localhost:8080/gestion-productos/`.
-(También sirve `mvn jetty:run`, que no necesita Tomcat.)
+Para no sobrescribir la evidencia anterior, se recomienda publicar este módulo en una carpeta `AA3_EV01/` o en una rama independiente del repositorio existente. El enlace de referencia se encuentra en `enlace_repositorio.txt`.
 
-**Usuario de prueba:** `admin` / clave `1234`
-
-> Los productos se guardan en memoria: al reiniciar el servidor vuelven los tres de ejemplo.
-> Si más adelante se conecta una base de datos con JDBC, solo hay que cambiar `ProductoDAO`.
-> Con Tomcat 10 o superior no funciona, porque cambia `javax` por `jakarta`.
-
-## Validaciones
-
-- Usuario y clave obligatorios.
-- Código numérico mayor que cero y que no esté repetido.
-- Nombre obligatorio; precio y cantidad numéricos y no negativos.
-- Si hay un error, el formulario vuelve a mostrarse con lo que el usuario ya había escrito.
+## Consideraciones
+- No se incluyen `node_modules` ni credenciales.
+- El proyecto debe instalar dependencias y conectarse a MongoDB en el equipo donde se ejecute.
+- No se afirma que fue desplegado o probado en un servidor externo; las instrucciones anteriores permiten realizar la verificación local.

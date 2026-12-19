@@ -1,8 +1,7 @@
-target/
-*.class
+node_modules/
+dist/
+.angular/
+coverage/
+.env
+.DS_Store
 *.log
-.idea/
-nbproject/private/
-.settings/
-.classpath
-.project

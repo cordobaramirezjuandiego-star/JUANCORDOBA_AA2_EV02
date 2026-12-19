@@ -1,0 +1,9 @@
+body { background: #f5f7fa; color: #263238; }
+.container { width: min(1180px, 94%); margin-top: 32px; }
+.panel { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.07); margin-bottom: 24px; }
+h4 { margin-top: 0; font-weight: 600; }
+.btn, .btn-small { text-transform: none; border-radius: 6px; }
+.table-wrap { overflow-x: auto; }
+td, th { white-space: nowrap; }
+.helper-error { color: #c62828; font-size: .85rem; }
+.status-message { margin: 12px 0; }
